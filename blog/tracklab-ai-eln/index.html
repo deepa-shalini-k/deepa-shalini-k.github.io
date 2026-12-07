@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrackLab: an ELN that accelerates the science, not just records it – Deepa Shalini K</title>
+  <meta name="description" content="What years inside LIMS and ELNs taught me, and the AI-powered ELN (Electronic Lab Notebook) I built for qPCR when I got to start from a blank page." />
+  <meta name="keywords" content="TrackLab, ELN, electronic lab notebook, qPCR, LIMS, AI product owner, Lovable, human-in-the-loop AI, Deepa Shalini K" />
+  <meta name="author" content="Deepa Shalini K" />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="canonical" href="https://deepa-shalini-k.github.io/blog/tracklab-ai-eln/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://deepa-shalini-k.github.io/blog/tracklab-ai-eln/" />
+  <meta property="og:title" content="TrackLab: an ELN that accelerates the science, not just records it" />
+  <meta property="og:description" content="What years inside LIMS and ELNs taught me, and the AI-powered ELN (Electronic Lab Notebook) I built for qPCR when I got to start from a blank page." />
+  <meta property="og:image" content="https://deepa-shalini-k.github.io/images/blog/tracklab-cover.jpg" />
+  <meta property="article:published_time" content="2026-11-16" />
+  <meta property="article:author" content="Deepa Shalini K" />
+
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://deepa-shalini-k.github.io/blog/tracklab-ai-eln/" />
+  <meta property="twitter:title" content="TrackLab: an ELN that accelerates the science, not just records it" />
+  <meta property="twitter:description" content="What years inside LIMS and ELNs taught me, and the AI-powered ELN (Electronic Lab Notebook) I built for qPCR when I got to start from a blank page." />
+  <meta property="twitter:image" content="https://deepa-shalini-k.github.io/images/blog/tracklab-cover.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="../../images/profile_photo.jpg" />
+  <link rel="apple-touch-icon" href="../../images/profile_photo.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "TrackLab: an ELN that accelerates the science, not just records it",
+    "description": "What years inside LIMS and ELNs taught me, and the AI-powered ELN (Electronic Lab Notebook) I built for qPCR when I got to start from a blank page.",
+    "datePublished": "2026-11-16",
+    "dateModified": "2026-11-16",
+    "image": "https://deepa-shalini-k.github.io/images/blog/tracklab-cover.jpg",
+    "mainEntityOfPage": "https://deepa-shalini-k.github.io/blog/tracklab-ai-eln/",
+    "author": { "@type": "Person", "name": "Deepa Shalini K", "url": "https://deepa-shalini-k.github.io/" }
+  }
+  </script>
+
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="../../styles.css?v=4">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Site navigation (keep identical on every page; script.js marks the current link) ===== -->
+  <header class="site-header on-dark">
+    <nav class="site-nav wrap" aria-label="Main">
+      <a class="brand" href="/" aria-label="Deepa Shalini K, home">DEEPA SHALINI K</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Open menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../../product-portfolio/">Product Portfolio</a></li>
+        <li><a href="../../global-recognition/">Global Recognition</a></li>
+        <li><a href="../../thought-leadership/">Thought Leadership</a></li>
+        <li><a href="../../testimonials/">Testimonials</a></li>
+        <li><a href="../../blog/">Blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="post-banner">
+      <img src="../../images/blog/tracklab-banner.jpg" alt="A collage of TrackLab screens: sample-type donut charts, an RNA purity bar chart, a plate Ct heatmap and a research extraction panel." width="2849" height="1042" decoding="async" fetchpriority="high">
+    </div>
+
+    <header class="post-head on-dark">
+      <div class="wrap">
+        <a class="back-link" href="../">&lsaquo; All posts</a>
+        <p class="eyebrow">Blog · Build log · Lab software</p>
+        <h1>TrackLab: an ELN that <em>accelerates the science</em>, not just records it</h1>
+        <div class="page-head-divider"></div>
+        <p class="post-dek">A technical product owner's build log: what I learned from years inside LIMS and ELNs, and what I built when I got the chance to start from a blank page.</p>
+        <p class="post-byline"><strong>Deepa Shalini K</strong><time datetime="2026-11-16">16 November 2026</time><span>10 min read</span></p>
+      </div>
+    </header>
+
+    <div class="wrap post-layout">
+      <article class="post-body">
+
+        <h2 id="software-for-everyone">Software built for everyone works for no one</h2>
+        <p>With my LIMS and ELN background, I know first-hand that these systems are over-configured. To borrow <a href="https://lovable.dev/" target="_blank" rel="noopener noreferrer">Lovable</a>'s adage, software built for everyone works for no one, and ELNs are no exception. If anything, they're the rule in research and academic labs. Those labs just want to move their science forward, and they don't have the budget for a full ELN that needs specialist configuration and can take six months to a year to set up.</p>
+        <p>The Lovable <a href="https://shebuilds.lovable.app/" target="_blank" rel="noopener noreferrer">SheBuilds programme</a> gave me the platform to build an ELN of my own: one that doesn't stop at recording the science, but uses AI-powered features to help accelerate it.</p>
+        <blockquote><p>That ELN is <a href="https://make-your-lab.lovable.app/" target="_blank" rel="noopener noreferrer">TrackLab</a>.</p></blockquote>
+
+        <h2 id="one-notebook">One notebook for the whole qPCR workflow</h2>
+        <p>Instead of a blank notebook you have to configure, TrackLab is built around one workflow that labs run every day: qPCR. It follows the work through three stages, and the sidebar is organised the same way.</p>
+        <div class="card-grid card-grid--3">
+          <div class="mini"><span class="kicker">Stage 01</span><h3>Design</h3><p>Find primers, reference genes and protocol parameters in the published literature.</p></div>
+          <div class="mini"><span class="kicker">Stage 02</span><h3>Execute</h3><p>Lay out a 96-well plate, calculate the master mix, book an instrument and analyse the Ct data.</p></div>
+          <div class="mini"><span class="kicker">Stage 03</span><h3>Track</h3><p>Know where every sample, plate and reagent is, and who did what to it.</p></div>
+        </div>
+        <p>The stages are connected, not just placed side by side. A paper you find in Design becomes the source reference of a plate in Execute, and that plate carries a location and an audit trail in Track.</p>
+        <ul class="chain" aria-label="Paper, then plate, then location and audit trail">
+          <li class="node">Paper</li><li class="arrow" aria-hidden="true">&rarr;</li>
+          <li class="node">Plate</li><li class="arrow" aria-hidden="true">&rarr;</li>
+          <li class="node">Location + audit trail</li>
+        </ul>
+
+        <h2 id="design">Design: start from the literature, not a blank page</h2>
+        <p>Planning a qPCR experiment usually means hours of reading papers to find primer sequences, melting temperatures and a reference gene someone has already validated for your tissue. TrackLab's <strong>Research</strong> module does that first pass for you.</p>
+        <figure class="shot">
+          <img src="../../images/blog/tracklab-research.jpg" alt="TrackLab Research module: a design session extracting primers and Tm for HIF1A and VEGFA, with each extracted parameter shown next to its quoted sentence and source, and six Europe PMC papers listed on the right." width="2360" height="1932" loading="lazy" decoding="async">
+          <figcaption>Research: every extracted parameter carries its quote and source. Values the abstract doesn't give are labelled with where they came from.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Starter templates</strong> cover the three most common questions: <em>Extract primers and Tm for [gene]</em>, <em>Find validated housekeeping genes for [tissue or cell line]</em> and <em>Extract run parameters and protocol steps from paper [ID or title]</em>.</li>
+          <li><strong>Live literature search</strong> runs against <a href="https://europepmc.org/" target="_blank" rel="noopener noreferrer">Europe PMC</a>'s open literature. You can give it a <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">PubMed</a> ID, a PMC ID, a DOI or a free-text title.</li>
+          <li><strong>Every extracted parameter comes with its evidence:</strong> the exact sentence it was quoted from and the paper it came from. Forward and reverse primers, Tm, amplicon size, master mix, cycling conditions and reference genes are each traceable back to a source.</li>
+          <li><strong>Fallbacks are labelled, never hidden.</strong> When an abstract doesn't give a value, sequences for common genes can come from a built-in reference primer library, and master mix and cycling from the lab's own qPCR SOP. Each is marked with where it came from.</li>
+          <li><strong>Create Plate from this Paper.</strong> One click turns the result into a new plate, pre-filled with the target gene, the reference gene, the run parameters and the source paper, and opens it ready to plan.</li>
+        </ul>
+        <div class="pull-block">
+          <span class="kicker">The heart of the product</span>
+          <p>The time between "I've found the right paper" and "I have a plate ready to plan" goes from an afternoon to a click.</p>
+        </div>
+
+        <h2 id="execute">Execute: plan, run and analyse the plate</h2>
+        <h3 id="plates">Plates</h3>
+        <ul>
+          <li><strong>Layout.</strong> An 8 &times; 12 grid with wells coloured by target and roles for samples, no-template controls (NTCs), positive controls and calibrators. The standard layout puts samples in triplicate with an NTC triplicate for each target.</li>
+          <li><strong>Master mix calculator.</strong> Enter the number of wells and an overage percentage, and the totals update as you type. The defaults follow the lab's SYBR Green SOP: per 20 µL reaction, 10 µL of 2x SYBR supermix, 0.5 µL of each primer and 7 µL of water, with 2 µL of template.</li>
+          <li><strong>Results.</strong> A Ct table by well, a Ct heatmap, and replicate groups with mean and standard deviation.</li>
+          <li><strong>QC rules.</strong> A warning when replicate standard deviation goes above 0.3 cycles, and a failure when any NTC well amplifies, with the affected wells shown.</li>
+          <li><strong>Delta-delta Ct.</strong> Fold change for every sample against the calibrator, normalised to the reference gene.</li>
+        </ul>
+        <div class="table-card">
+          <p class="table-title">Master mix defaults · per 20 µL reaction</p>
+          <table class="data-table">
+            <thead><tr><th scope="col">Component</th><th scope="col" colspan="2">Volume</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2x SYBR supermix</th><td class="bar-cell"><span class="bar"><i style="width:50%"></i></span></td><td class="num">10 µL</td></tr>
+              <tr><th scope="row">Forward primer</th><td class="bar-cell"><span class="bar"><i style="width:2.5%"></i></span></td><td class="num">0.5 µL</td></tr>
+              <tr><th scope="row">Reverse primer</th><td class="bar-cell"><span class="bar"><i style="width:2.5%"></i></span></td><td class="num">0.5 µL</td></tr>
+              <tr><th scope="row">Water</th><td class="bar-cell"><span class="bar"><i class="sage" style="width:35%"></i></span></td><td class="num">7 µL</td></tr>
+              <tr><th scope="row">Template</th><td class="bar-cell"><span class="bar"><i class="warn" style="width:10%"></i></span></td><td class="num">2 µL</td></tr>
+              <tr class="total"><th scope="row">Total reaction</th><td class="bar-cell"><span class="bar"><i class="dark" style="width:100%"></i></span></td><td class="num">20 µL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="shot">
+          <img src="../../images/blog/tracklab-results.jpg" alt="TrackLab Results and QC tab: 27 replicate groups, mean replicate SD 0.075 against a limit of 0.3, no QC warnings, NTC status clean, and a Ct heatmap of the 96-well plate." width="2346" height="1454" loading="lazy" decoding="async">
+          <figcaption>Results &amp; QC: a Ct heatmap of the plate, replicate SD checked against the 0.3 limit, and NTC status.</figcaption>
+        </figure>
+
+        <h3 id="instruments">Instruments</h3>
+        <p>Instrument time is one of the most common sources of friction in a shared lab. TrackLab shows a weekly timeline with one lane per instrument, and you can book a run straight from the plate you've just planned. It flags clashes with existing bookings, suggests free slots and links the booking to the plate. Bookings move from Upcoming to In Progress to Completed, maintenance blocks are shown, and your own bookings are highlighted. You can also start from the timeline: click an empty slot and link an existing plate.</p>
+        <figure class="shot">
+          <img src="../../images/blog/tracklab-instruments.jpg" alt="TrackLab instrument schedule: a weekly timeline with one lane per qPCR instrument, booked runs shown as blocks, and a list of my bookings this week below." width="2906" height="1786" loading="lazy" decoding="async">
+          <figcaption>Instrument schedule: one lane per machine, with your own bookings highlighted and listed below.</figcaption>
+        </figure>
+
+        <h2 id="track">Track: where is it, and who touched it?</h2>
+        <ul>
+          <li><strong>Samples.</strong> A searchable, filterable register of samples and controls, with organism or tissue, type, concentration, A260/A280 purity, location and the plates each sample has been loaded on.</li>
+          <li><strong>Inventory.</strong> Reagents and consumables with expiry and low-stock alerts. <strong>Add via Link</strong> fills in the name, vendor and catalogue number from a vendor's product URL, so adding a reagent takes seconds rather than a form.</li>
+          <li><strong>Locate.</strong> Every sample, plate and inventory item shows where it is as a path, from lab to room to freezer to rack to box to position. A plate's location follows its status: the 4 °C fridge while in prep, inside the instrument's thermal block while running, and the &minus;20 °C archive once analysed.</li>
+          <li><strong>Audit trail.</strong> A timeline of who did what and when, including every field that changed, from the old value to the new one.</li>
+        </ul>
+        <ul class="path" aria-label="Locate path: Lab, Room, Freezer, Rack, Box, Position">
+          <li class="path-label">Locate</li>
+          <li class="node">Lab</li><li class="arrow" aria-hidden="true">&rsaquo;</li>
+          <li class="node">Room</li><li class="arrow" aria-hidden="true">&rsaquo;</li>
+          <li class="node">Freezer</li><li class="arrow" aria-hidden="true">&rsaquo;</li>
+          <li class="node">Rack</li><li class="arrow" aria-hidden="true">&rsaquo;</li>
+          <li class="node">Box</li><li class="arrow" aria-hidden="true">&rsaquo;</li>
+          <li class="node is-end">Position</li>
+        </ul>
+        <figure class="shot">
+          <img src="../../images/blog/tracklab-inventory.jpg" alt="TrackLab sample inventory analytics: 42 samples, 7 purity flags, 62% on a plate, median concentration 363 ng/µL, with charts of samples by type, RNA purity, concentration and plate usage." width="2886" height="1814" loading="lazy" decoding="async">
+          <figcaption>Sample inventory: purity flags, plate usage and concentration at a glance.</figcaption>
+        </figure>
+
+        <h2 id="sops">SOPs that do more than sit in a folder</h2>
+        <p>In most labs, SOPs are PDFs that someone has to find, read and then work out by hand. In TrackLab they're working documents.</p>
+        <ul>
+          <li><strong>AI import from the literature or from text.</strong> Paste a PubMed ID, PMC ID, DOI or a protocol's text, and TrackLab drafts the SOP: title, category, duration, summary, safety notes, PPE, reagents with per-reaction amounts, equipment, and numbered steps with volumes.</li>
+          <li><strong>Review before you save.</strong> Every extracted field can be edited. Reagents already in your inventory are tagged <em>In inventory</em>, and equipment that matches a lab instrument is tagged <em>Lab instrument</em>. Saving creates a versioned draft, with an audit entry that records its source.</li>
+          <li><strong>Scale Protocol.</strong> Set the number of reactions or a target volume, and every step volume and reagent amount updates. Going from a 25 µL base to 200 µL scales everything by 8x, while fixed items such as tube sizes stay as they are.</li>
+          <li><strong>Ask Protocol Assistant.</strong> A chat drawer that is grounded in the SOP you have open. It can suggest reagent substitutions, troubleshoot low yield or primer dimers, convert centrifuge RPM to RCF, and adjust incubation times. Its answers cite step numbers and flag any safety implications.</li>
+        </ul>
+        <div class="shot-pair">
+          <figure class="shot">
+            <img src="../../images/blog/tracklab-sop.jpg" alt="TrackLab SOP view for Primer Validation and Efficiency, with a Scale Protocol control, reagents linked to inventory locations, and four numbered steps." width="2226" height="1688" loading="lazy" decoding="async">
+            <figcaption>A working SOP with Scale Protocol and reagents linked to inventory.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../../images/blog/tracklab-assistant.jpg" alt="TrackLab Protocol Assistant drawer, grounded in the open SOP, with suggested prompts for reagent substitutions, low yield, RPM to RCF conversion and incubation times." width="890" height="604" loading="lazy" decoding="async">
+            <figcaption>Protocol Assistant, grounded in the open SOP.</figcaption>
+          </figure>
+        </div>
+
+        <h2 id="ai-vs-code">Where AI stops and code takes over</h2>
+        <p>The principle I carried over from <a href="../chartbot-generative-analytics/">ChaRtBot</a> is to let AI do what it's good at, reading and understanding text, and keep anything that has to be right every time in deterministic code.</p>
+        <div class="card-grid card-grid--2">
+          <div class="mini mini--dark"><span class="kicker">AI reads and drafts</span><p>It finds the papers, extracts the parameters, drafts SOPs and answers protocol questions.</p></div>
+          <div class="mini mini--line"><span class="kicker">Code calculates</span><p>The master mix, protocol scaling, QC rules and delta-delta Ct are fixed formulas. Scaling a protocol is never done by the model.</p></div>
+          <div class="mini"><span class="kicker">Everything shows its working</span><p>Extracted values carry the quoted sentence and source paper, fallbacks say where they came from, and the assistant cites step numbers.</p></div>
+          <div class="mini"><span class="kicker">The scientist stays in charge</span><p>Imported SOPs are drafts until someone reviews them, primer sequences must be verified before ordering, and assistant suggestions are checked against the approved SOP before use.</p></div>
+        </div>
+        <p>For a lab, trust matters as much as speed. An ELN that speeds up the science but can't show where a number came from isn't worth adopting.</p>
+
+        <h2 id="today">What TrackLab is today</h2>
+        <p>TrackLab is a working prototype, and I'd rather be clear about what that means:</p>
+        <ul>
+          <li>It runs on a realistic demo lab: 9 team members, 42 samples, 4 plates (3 with full Ct data), 24 inventory items, 69 instrument bookings and 5 SOPs.</li>
+          <li>Lab records live in the browser session, so changes reset when the page is refreshed. Location paths and audit events are generated demo records, not a stored history.</li>
+          <li>The literature search is live, but extraction reads a paper's title and abstract. Papers that state concrete volumes, times and temperatures give the fullest results, and pasting a Methods section gives more detail.</li>
+          <li>Google sign-in is real. The work-email and quick-demo routes are there for presentations.</li>
+        </ul>
+
+        <h2 id="trade-offs">Trade-offs I made</h2>
+        <h3 id="qpcr-only">qPCR only, not every workflow</h3>
+        <p>A general-purpose ELN can record any experiment, and that's exactly how it ends up needing months of configuration. I chose one workflow and built it end to end. qPCR was the right one for three reasons. It's run every day in almost every molecular biology lab. It's small enough to cover completely, from the paper you start with to the fold change you finish with. And it involves a plate, which brings in the parts where an ELN earns or loses its keep: layouts, controls, instrument booking and sample tracking.</p>
+        <p>It also fits AI-powered search neatly. What a qPCR experiment needs, primers, reference genes and cycling conditions, is exactly what papers report, so the literature can feed straight into a plate.</p>
+        <p>What I gave up is breadth: TrackLab doesn't handle Western blots, cell culture or other workflows yet. But a notebook that does one workflow well is a better test of the idea than one that does many workflows adequately. It's the <a href="#software-for-everyone">opening argument of this post</a>, applied to my own product.</p>
+
+        <h3 id="ai-drafts">AI drafts, people decide, code calculates</h3>
+        <p>I could have let the model do more, such as writing SOPs straight into the repository or working out the master mix and fold changes. I chose not to.</p>
+        <ul>
+          <li><strong>Rigorous human-in-the-loop checks.</strong> Every AI output is a draft or a suggestion that a scientist reviews before it's used. Imported SOPs are saved as drafts, extracted primer sequences must be verified before ordering, and assistant answers are checked against the approved SOP.</li>
+          <li><strong>Code for every calculation, no LLMs.</strong> The master mix, protocol scaling, QC thresholds and delta-delta Ct are plain, deterministic code.</li>
+        </ul>
+        <p>The cost is a few extra clicks, and less of the feeling that the software just did it for you. The gain is that the numbers come out the same every time, and nothing reaches the bench without a person signing it off.</p>
+
+        <h2 id="how-i-work">What this project says about how I work</h2>
+        <ol class="principles">
+          <li><b>01</b> I start from the user's real workflow, not a list of features that tries to fit everyone.</li>
+          <li><b>02</b> I use AI where it removes the slow parts of the work, and keep the critical calculations in deterministic code.</li>
+          <li><b>03</b> I make AI output traceable, because in a lab an answer without a source isn't an answer.</li>
+          <li><b>04</b> I ship working software, then I'm honest about where it stops.</li>
+        </ol>
+
+        <h2 id="whats-next">What's next</h2>
+        <p>The next steps are persistent storage, so TrackLab can hold a lab's real history, and deeper literature extraction that goes beyond the abstract. If you run a research or academic lab and want an ELN that fits your science on day one, get in touch. I'm happy to give you a walkthrough.</p>
+
+        <div class="cta-panel">
+          <div>
+            <h3>See it with your own workflow</h3>
+            <p>From the paper you start with to the fold change you finish with.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--solid" href="https://make-your-lab.lovable.app/" target="_blank" rel="noopener noreferrer">Try TrackLab</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/deepa-shalini-273385193/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn--ghost" href="mailto:shalini.jul97@gmail.com">Email me</a>
+          </div>
+        </div>
+
+        <nav class="post-nav" aria-label="More posts">
+          <div class="post-nav-prev">
+            <span class="kicker">&larr; Previous post</span>
+            <a class="post-nav-link" href="../chartbot-generative-analytics/">ChaRtBot: generative analytics built on cost, trust and privacy</a>
+          </div>
+          <a class="post-nav-all" href="../">All posts</a>
+        </nav>
+      </article>
+
+      <aside class="post-aside" aria-label="Post navigation">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <ol>
+            <li><a href="#software-for-everyone">Software built for everyone works for no one</a></li>
+            <li><a href="#one-notebook">One notebook for the whole qPCR workflow</a></li>
+            <li><a href="#design">Design: start from the literature</a></li>
+            <li><a href="#execute">Execute: plan, run and analyse</a>
+              <ol>
+                <li><a href="#plates">Plates</a></li>
+                <li><a href="#instruments">Instruments</a></li>
+              </ol>
+            </li>
+            <li><a href="#track">Track: where is it, and who touched it?</a></li>
+            <li><a href="#sops">SOPs that do more than sit in a folder</a></li>
+            <li><a href="#ai-vs-code">Where AI stops and code takes over</a></li>
+            <li><a href="#today">What TrackLab is today</a></li>
+            <li><a href="#trade-offs">Trade-offs I made</a>
+              <ol>
+                <li><a href="#qpcr-only">qPCR only, not every workflow</a></li>
+                <li><a href="#ai-drafts">AI drafts, people decide, code calculates</a></li>
+              </ol>
+            </li>
+            <li><a href="#how-i-work">How I work</a></li>
+            <li><a href="#whats-next">What's next</a></li>
+          </ol>
+          <a class="toc-top" href="#main">&uarr; Back to top</a>
+        </nav>
+        <div class="glance">
+          <p class="toc-title">At a glance</p>
+          <p>One workflow, qPCR · Design &rarr; Execute &rarr; Track · AI drafts, people decide, code calculates</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===== Site footer (keep identical on every page) ===== -->
+  <footer class="site-footer on-dark">
+    <div class="wrap">
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="../../product-portfolio/">Product Portfolio</a></li>
+          <li><a href="../../global-recognition/">Global Recognition</a></li>
+          <li><a href="../../thought-leadership/">Thought Leadership</a></li>
+          <li><a href="../../testimonials/">Testimonials</a></li>
+          <li><a href="../../blog/">Blog</a></li>
+        </ul>
+      </nav>
+      <div class="footer-row">
+        <p>© 2026 Deepa Shalini K. All rights reserved.</p>
+        <a class="footer-credential" href="https://bcert.me/sjluelpqb" target="_blank" rel="noopener noreferrer">CSPO® · Scrum Alliance</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../script.js?v=5" defer></script>
+
+  <!-- GoatCounter Analytics -->
+  <script data-goatcounter="https://deepa-shalini.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
