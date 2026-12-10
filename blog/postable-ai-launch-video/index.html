@@ -83,7 +83,7 @@
         <div class="page-head-divider"></div>
         <p class="post-dek" style="font-style:normal;font-family:var(--font-serif);font-size:1.25rem;color:var(--paper);margin-bottom:.5em">You've built something Lovable. Now make it Postable.</p>
         <p class="post-dek">A technical product owner's build log: the AI launch video tool I couldn't find, so I built it on Lovable, for every Lovable builder.</p>
-        <p class="post-byline"><strong>Deepa Shalini K</strong><time datetime="2026-12-07">7 December 2026</time><span>7 min read</span></p>
+        <p class="post-byline"><strong>Deepa Shalini K</strong><time datetime="2026-12-07">7 December 2026</time><span>9 min read</span></p>
       </div>
     </header>
 
@@ -136,17 +136,35 @@
 
         <h2 id="trade-offs">Trade-offs I made</h2>
         <p>Every decision below follows the same pattern: what I chose, what it cost me, and why I'd make the same call again.</p>
+        <h3 id="ai-director">An AI director, not an AI camera</h3>
+        <ul>
+          <li><strong>I chose</strong> to have the LLM direct the video, not draw it. It writes a structured blueprint: scene timings, pan and zoom coordinates, on-screen headlines and the voiceover script. A lightweight animation engine in the browser then reads that blueprint, animates the real captures of your app, syncs the audio and exports the MP4 on your own device.</li>
+          <li><strong>I gave up</strong> the visual novelty of generative video: freeform 3D camera sweeps and scenes that morph into one another. Postable's motion comes from a curated set of patterns built for social feeds: kinetic typography, focal pans, card zooms and branded backdrops.</li>
+          <li><strong>Because</strong> generative video is the wrong tool for showing software, on cost, speed and truth. Generating pixels needs cloud GPUs, while Postable's only server costs are one LLM call and a short audio pass, and every frame is rendered and encoded on your own hardware. Generated drafts can take minutes to come back, while Postable's preview plays straight away in the browser and the final MP4 exports in about 3 to 5 seconds. And diffusion models struggle with interfaces: text blurs, UI warps and workflows get invented. Postable animates real captures of your app, so every screen stays sharp, readable and true, styled with your app's own colours, typography and logo. It's the principle behind <a href="../chartbot-generative-analytics/">ChaRtBot</a>, applied to video: the model decides what to show, and code decides how it's made.</li>
+        </ul>
         <h3 id="one-input">One required input, with human checks before generating</h3>
         <ul>
           <li><strong>I chose</strong> to make the URL the only thing you have to type, and to put two human checks on the way to the video: you approve every input before Postable submits anything to the app, and you approve the screens before they go into the video.</li>
-          <li><strong>I gave up</strong> a fully hands-off flow from URL to video, and some speed: it takes a few more clicks than an AI that just goes ahead. I also chose not to require a brief up front, so the AI has more to work out for itself.</li>
+          <li><strong>I gave up</strong> a fully hands-off flow from URL to video, and some speed: it takes a few more clicks than an AI that just goes ahead.</li>
           <li><strong>Because</strong> Postable is acting on a live app, and I wouldn't want a tool submitting data into mine without my say-so. A launch video that shows the wrong screens, or describes features the app doesn't have, is also worse than no video at all. So the checks sit exactly where a mistake would cost you, and "approve all" keeps them quick when the AI got it right. The things only you know, like why you built it and who uses it, are asked for but never required.</li>
+        </ul>
+        <h3 id="social-formats">Opinionated social formats, not a timeline editor</h3>
+        <ul>
+          <li><strong>I chose</strong> a one-click video in three fixed formats, 4:5 for feeds, 9:16 for reels and 16:9 for YouTube, with pacing locked to 30 to 50 seconds and every scene directed automatically.</li>
+          <li><strong>I gave up</strong> the timeline editor people know from Canva or CapCut: drag-and-drop clips, custom audio tracks, a choice of transitions and frame-by-frame adjustments.</li>
+          <li><strong>Because</strong> builders make software; they aren't motion designers. An open timeline is a blank canvas, and a blank canvas invites a long session of tweaking transitions that can still end up looking amateur. Postable's promise is a video that's ready to post, and an opinionated design system delivers a polished, on-brand result every time without asking for creative effort. Editing is on the roadmap, but as adjustments to a finished video, not a blank timeline.</li>
+        </ul>
+        <h3 id="one-question">One AI question, not a questionnaire</h3>
+        <ul>
+          <li><strong>I chose</strong> to ask a single question, written by the AI about the one gap it couldn't fill from your app, plus an optional box for notes or attachments.</li>
+          <li><strong>I gave up</strong> a full onboarding questionnaire asking for target audience, value proposition, pricing, competitors and tone of voice.</li>
+          <li><strong>Because</strong> every extra field is friction, and asking builders to write essays about a product they've only just finished building is a fast way to lose them. The AI should do the heavy lifting: reading the live app, pulling out its headlines and inferring who it's for. It should only interrupt the creator for the one thing it couldn't work out for itself.</li>
         </ul>
         <h3 id="lovable-only">Lovable apps only</h3>
         <ul>
           <li><strong>I chose</strong> to accept only apps built on Lovable.</li>
           <li><strong>I gave up</strong> builders on every other platform, which is most of the market.</li>
-          <li><strong>Because</strong> a narrow input makes for reliable output. Lovable apps tend to be lightweight and built in a similar way, so Postable can capture them predictably and keep the cost of each video known. An open URL box would let in anything from a weekend project to amazon.com, and a capture built to handle everything would handle none of it well. To use Lovable's adage: software built for everyone fits no one. It also means I'm building for a community I'm part of and know how to reach.</li>
+          <li><strong>Because</strong> a narrow input makes for reliable output. Lovable apps tend to be lightweight and built in a similar way, so Postable can capture them predictably and keep the cost of each video known. An open URL box would let in anything from a weekend project to amazon.com, and a capture built to handle everything would handle none of it well. To use Lovable's adage, software built for everyone fits no one. It also means I'm building for a community I'm part of and know how to reach.</li>
         </ul>
         <h3 id="no-sign-in">No sign-in</h3>
         <ul>
@@ -196,7 +214,10 @@
             <li><a href="#fits-in-lovable">Where Postable fits in Lovable</a></li>
             <li><a href="#trade-offs">Trade-offs I made</a>
               <ol>
+                <li><a href="#ai-director">AI director, not AI camera</a></li>
                 <li><a href="#one-input">One required input, human checks</a></li>
+                <li><a href="#social-formats">Formats, not a timeline</a></li>
+                <li><a href="#one-question">One AI question</a></li>
                 <li><a href="#lovable-only">Lovable apps only</a></li>
                 <li><a href="#no-sign-in">No sign-in</a></li>
               </ol>
